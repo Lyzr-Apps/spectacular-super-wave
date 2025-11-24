@@ -160,7 +160,8 @@ export default function HomePage() {
     setLoading(true)
 
     const currentQuestion = quizSession.questions[quizSession.current_question_index]
-    const isCorrect = selectedAnswer === currentQuestion.options.findIndex(opt => opt === quizSession.correct_answers[quizSession.current_question_index])
+    const correctAnswer = quizSession.correct_answers[quizSession.current_question_index]
+    const isCorrect = selectedAnswer.trim().toLowerCase() === correctAnswer.trim().toLowerCase()
 
     try {
       const response = await fetch('/api/agent', {
@@ -171,13 +172,13 @@ export default function HomePage() {
           Question: "${currentQuestion.text}"
           Question Options: ${currentQuestion.options.join(', ')}
           User's Answer: "${selectedAnswer}"
-          Correct Answer: "${quizSession.correct_answers[quizSession.current_question_index]}"
+          Correct Answer: "${correctAnswer}"
 
           Return ONLY a valid JSON object with this structure:
           {
             "action": "answer_evaluated",
             "user_answer": "${selectedAnswer}",
-            "correct_answer": "${quizSession.correct_answers[quizSession.current_question_index]}",
+            "correct_answer": "${correctAnswer}",
             "is_correct": ${isCorrect},
             "explanation": {
               "explanation_text": "Brief explanation",
